@@ -1,0 +1,1040 @@
+{
+  "jobId": "default",
+  "status": "ready",
+  "applicationProfile": {
+    "applicationType": "HTML_UI",
+    "frameworkSignals": {
+      "springBoot": true,
+      "restController": true,
+      "mvcController": false,
+      "uiFramework": "HTML",
+      "hasUi": true,
+      "hasBackend": true,
+      "springBackend": true,
+      "nonSpringBackend": false,
+      "hasAuth": true,
+      "hasExistingTests": true,
+      "legacyEnterprise": false,
+      "openApiSpec": null,
+      "springBootPackage": "com.example.project"
+    },
+    "recommendedFunctionalTools": [
+      "PLAYWRIGHT",
+      "SELENIUM",
+      "MOCK_MVC"
+    ],
+    "eligibleFunctionalTools": [
+      "PLAYWRIGHT",
+      "SELENIUM",
+      "MOCK_MVC",
+      "REST_ASSURED"
+    ],
+    "endpoints": [
+      {
+        "method": "GET",
+        "path": "/all",
+        "source_file": "AuthController.java",
+        "controller": "AuthController",
+        "route_type": "rest_api"
+      },
+      {
+        "method": "GET",
+        "path": "/get",
+        "source_file": "AuthController.java",
+        "controller": "AuthController",
+        "route_type": "rest_api"
+      },
+      {
+        "method": "GET",
+        "path": "/profile",
+        "source_file": "AuthController.java",
+        "controller": "AuthController",
+        "route_type": "rest_api"
+      },
+      {
+        "method": "POST",
+        "path": "/add",
+        "source_file": "AuthController.java",
+        "controller": "AuthController",
+        "route_type": "rest_api"
+      },
+      {
+        "method": "PUT",
+        "path": "/update",
+        "source_file": "AuthController.java",
+        "controller": "AuthController",
+        "route_type": "rest_api"
+      },
+      {
+        "method": "DELETE",
+        "path": "/delete",
+        "source_file": "AuthController.java",
+        "controller": "AuthController",
+        "route_type": "rest_api"
+      }
+    ],
+    "uiRoutes": [
+      {
+        "route": "/",
+        "source_file": "index.html",
+        "page_type": "spa_route",
+        "component": "LoginPage"
+      },
+      {
+        "route": "/profile",
+        "source_file": "App.js",
+        "page_type": "spa_route",
+        "component": "ProfilePage"
+      },
+      {
+        "route": "/register",
+        "source_file": "App.js",
+        "page_type": "spa_route",
+        "component": "RegistrationPage"
+      }
+    ],
+    "runtime": {
+      "requiresServerStartup": true,
+      "defaultPort": 8080,
+      "allocatedPort": 52378,
+      "baseUrl": "http://localhost:52378"
+    },
+    "_existing_tests_for_validation": {
+      "MOCK_MVC": [
+        "src/test/java/com/example/project/MigrationSmokeTest.java",
+        "src/test/java/com/example/project/ProjectApplicationTests.java",
+        "src/test/java/com/example/project/model/UserTest.java",
+        "src/test/java/com/example/project/service/UserServiceTest.java"
+      ]
+    },
+    "existingTestCoverage": {
+      "byTool": {
+        "MOCK_MVC": 4
+      },
+      "filesAnalyzed": 1,
+      "coveredEndpoints": [],
+      "coveredPaths": [],
+      "coveredFlows": []
+    }
+  },
+  "testPlan": {
+    "strategy": "source_analyzed_functional_tests",
+    "planning": {
+      "mode": "deterministic_profile_plus_llm",
+      "llmEnhanced": true,
+      "schemaVersion": "functional-test-plan.v3",
+      "endpointsDetected": 6,
+      "uiRoutesDetected": 3,
+      "pagesAnalyzed": 6,
+      "message": "Generated from deep source analysis: 6 API endpoint(s), 3 UI route(s), 6 page(s) analyzed for forms/fields/headings. Tests use actual form field names, page titles, and business flows.",
+      "coverageAnalysis": {
+        "existingTestsAnalyzed": 1,
+        "coveredEndpoints": [],
+        "coveredFlows": [],
+        "flowGaps": [
+          "login",
+          "register",
+          "invalid_login",
+          "protected",
+          "status_400",
+          "status_401",
+          "status_403",
+          "status_422"
+        ],
+        "duplicateEndpointTestsSkipped": 0
+      },
+      "llmProvider": "groq",
+      "llmAddedTests": 4,
+      "llmMessage": "LLM supplied valid structured functional tests that were merged into stable templates."
+    },
+    "tests": [
+      {
+        "name": "Verify / displays heading Sign in to your account",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/",
+        "source_file": "index.html",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Sign in to your account"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Enter email\"]",
+            "value": "functional_test_1782973550_237858@example.com"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Enter password\"]",
+            "value": "TestPassword123!"
+          },
+          {
+            "type": "click",
+            "locator": "button:has-text(\"Login\"), input[type=submit], button"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "500"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Exception"
+          }
+        ],
+        "component": "LoginPage",
+        "already_covered": false
+      },
+      {
+        "name": "Page / renders without errors",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/",
+        "source_file": "index.html",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Sign in to your account"
+          }
+        ],
+        "already_covered": false
+      },
+      {
+        "name": "Submit empty form on / shows validation error",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/",
+        "source_file": "index.html",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/"
+          },
+          {
+            "type": "click",
+            "locator": "button:has-text(\"Login\"), input[type=submit], button"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "500 Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ],
+        "component": "LoginPage",
+        "already_covered": false
+      },
+      {
+        "name": "Verify / displays heading Sign in to your account",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/",
+        "source_file": "index.html",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Sign in to your account"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Enter email\"]",
+            "value": "functional_test_1782973550_237858@example.com"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Enter password\"]",
+            "value": "TestPassword123!"
+          },
+          {
+            "type": "click",
+            "locator": "button:has-text(\"Login\"), input[type=submit], button"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "500"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Exception"
+          }
+        ],
+        "component": "LoginPage",
+        "already_covered": false
+      },
+      {
+        "name": "Page / renders without errors",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/",
+        "source_file": "index.html",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Sign in to your account"
+          }
+        ],
+        "already_covered": false
+      },
+      {
+        "name": "Submit empty form on / shows validation error",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/",
+        "source_file": "index.html",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/"
+          },
+          {
+            "type": "click",
+            "locator": "button:has-text(\"Login\"), input[type=submit], button"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "500 Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ],
+        "component": "LoginPage",
+        "already_covered": false
+      },
+      {
+        "name": "Verify /profile displays heading Profile Information",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/profile",
+        "source_file": "App.js",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/profile"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Profile Information"
+          }
+        ],
+        "component": "ProfilePage",
+        "already_covered": false
+      },
+      {
+        "name": "Page /profile renders without errors",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/profile",
+        "source_file": "App.js",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/profile"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Profile Information"
+          }
+        ],
+        "already_covered": false
+      },
+      {
+        "name": "Verify /profile displays heading Profile Information",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/profile",
+        "source_file": "App.js",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/profile"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Profile Information"
+          }
+        ],
+        "component": "ProfilePage",
+        "already_covered": false
+      },
+      {
+        "name": "Page /profile renders without errors",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/profile",
+        "source_file": "App.js",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/profile"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Profile Information"
+          }
+        ],
+        "already_covered": false
+      },
+      {
+        "name": "Verify /register displays heading Registration",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/register",
+        "source_file": "App.js",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/register"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Registration"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Firstname\"]",
+            "value": "Firstname"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Lastname\"]",
+            "value": "Lastname"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Email\"]",
+            "value": "functional_test_1782973550_237858@example.com"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Password\"]",
+            "value": "TestPassword123!"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Birthdate\"]",
+            "value": "2026-01-15"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Phone\"]",
+            "value": "Phone"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Address\"]",
+            "value": "Address"
+          },
+          {
+            "type": "click",
+            "locator": "button:has-text(\"Register\"), input[type=submit], button"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "500"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Exception"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "a[href*='/']"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "a[href*='/']"
+          }
+        ],
+        "component": "RegistrationPage",
+        "already_covered": false
+      },
+      {
+        "name": "Page /register renders without errors",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/register",
+        "source_file": "App.js",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/register"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Registration"
+          }
+        ],
+        "already_covered": false
+      },
+      {
+        "name": "Submit empty form on /register shows validation error",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/register",
+        "source_file": "App.js",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/register"
+          },
+          {
+            "type": "click",
+            "locator": "button:has-text(\"Register\"), input[type=submit], button"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "500 Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ],
+        "component": "RegistrationPage",
+        "already_covered": false
+      },
+      {
+        "name": "Verify /register displays heading Registration",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/register",
+        "source_file": "App.js",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/register"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Registration"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Firstname\"]",
+            "value": "Firstname"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Lastname\"]",
+            "value": "Lastname"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Email\"]",
+            "value": "functional_test_1782973550_237858@example.com"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Password\"]",
+            "value": "TestPassword123!"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Birthdate\"]",
+            "value": "2026-01-15"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Phone\"]",
+            "value": "Phone"
+          },
+          {
+            "type": "fill",
+            "locator": "[placeholder=\"Address\"]",
+            "value": "Address"
+          },
+          {
+            "type": "click",
+            "locator": "button:has-text(\"Register\"), input[type=submit], button"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "500"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Exception"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "a[href*='/']"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "a[href*='/']"
+          }
+        ],
+        "component": "RegistrationPage",
+        "already_covered": false
+      },
+      {
+        "name": "Page /register renders without errors",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/register",
+        "source_file": "App.js",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/register"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Registration"
+          }
+        ],
+        "already_covered": false
+      },
+      {
+        "name": "Submit empty form on /register shows validation error",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/register",
+        "source_file": "App.js",
+        "page_type": "spa_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/register"
+          },
+          {
+            "type": "click",
+            "locator": "button:has-text(\"Register\"), input[type=submit], button"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "500 Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ],
+        "component": "RegistrationPage",
+        "already_covered": false
+      },
+      {
+        "name": "Spring Boot application context loads (com.example.project)",
+        "tool": "MOCK_MVC",
+        "type": "mvc",
+        "path": "/",
+        "expectedStatus": 200,
+        "source_file": "SpringBootApplication",
+        "controller": "com.example.project",
+        "already_covered": false
+      },
+      {
+        "name": "MockMVC: GET /all returns 2xx (AuthController)",
+        "tool": "MOCK_MVC",
+        "type": "mvc",
+        "path": "/all",
+        "expectedStatus": 200,
+        "method": "GET",
+        "source_file": "AuthController.java",
+        "controller": "AuthController",
+        "already_covered": false
+      },
+      {
+        "name": "MockMVC: GET /get returns 2xx (AuthController)",
+        "tool": "MOCK_MVC",
+        "type": "mvc",
+        "path": "/get",
+        "expectedStatus": 200,
+        "method": "GET",
+        "source_file": "AuthController.java",
+        "controller": "AuthController",
+        "already_covered": false
+      },
+      {
+        "name": "MockMVC: GET /profile returns 2xx (AuthController)",
+        "tool": "MOCK_MVC",
+        "type": "mvc",
+        "path": "/profile",
+        "expectedStatus": 200,
+        "method": "GET",
+        "source_file": "AuthController.java",
+        "controller": "AuthController",
+        "already_covered": false
+      },
+      {
+        "name": "MockMVC: POST /add returns 2xx (AuthController)",
+        "tool": "MOCK_MVC",
+        "type": "mvc",
+        "path": "/add",
+        "expectedStatus": 200,
+        "method": "POST",
+        "source_file": "AuthController.java",
+        "controller": "AuthController",
+        "already_covered": false
+      },
+      {
+        "name": "MockMVC: PUT /update returns 2xx (AuthController)",
+        "tool": "MOCK_MVC",
+        "type": "mvc",
+        "path": "/update",
+        "expectedStatus": 200,
+        "method": "PUT",
+        "source_file": "AuthController.java",
+        "controller": "AuthController",
+        "already_covered": false
+      },
+      {
+        "name": "MockMVC: DELETE /delete returns 2xx (AuthController)",
+        "tool": "MOCK_MVC",
+        "type": "mvc",
+        "path": "/delete",
+        "expectedStatus": 200,
+        "method": "DELETE",
+        "source_file": "AuthController.java",
+        "controller": "AuthController",
+        "already_covered": false
+      }
+    ]
+  },
+  "generatedFiles": [
+    "mockmvc/GeneratedMockMvcFunctionalTest.java",
+    "playwright/functional.spec.ts",
+    "playwright/package.json",
+    "playwright/playwright.config.ts",
+    "selenium/src/test/java/GeneratedSeleniumFunctionalTest.java",
+    "selenium/pom.xml"
+  ],
+  "runtime": {
+    "status": "ready",
+    "executionMode": "external_validation",
+    "containerRequired": false,
+    "containerAvailable": true,
+    "containerBinary": "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+    "appStartCommand": "java -jar target/*.jar --server.port=57974",
+    "runnerCommands": [
+      {
+        "tool": "PLAYWRIGHT",
+        "command": "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE run --rm -v C:\\migrations\\workspace_restores\\e99d36ee-347b-45b6-8eb0-f409852bb8bb\\tests-20260702-062450-e73bef1d\\.functional_tests:/work -w /work/playwright mcr.microsoft.com/playwright npx playwright test --reporter=html,junit"
+      },
+      {
+        "tool": "SELENIUM",
+        "command": "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE run --rm -p 4444:4444 selenium/standalone-chrome"
+      }
+    ],
+    "baseUrl": "http://localhost:57974",
+    "containerBaseUrl": "http://host.docker.internal:57974",
+    "message": "External validation mode \u2014 the application will be built, started on a dynamic port, and real test runners will execute against the live app."
+  },
+  "execution": {
+    "status": "failed",
+    "message": "External validation (static_file_server server on http://localhost:52378): 18 tests run, 14 passed, 4 failed.",
+    "startup": {
+      "required": true,
+      "started": true,
+      "port": 52378,
+      "baseUrl": "http://localhost:52378",
+      "server_type": "static_file_server",
+      "serving_dir": "C:\\migrations\\migration_job_copies\\0f5b42352c694e75a949c86efdde1b99-original\\frontend\\build",
+      "message": "Static file server started on port 52378 serving frontend\\build"
+    },
+    "runners": [
+      {
+        "tool": "PLAYWRIGHT",
+        "cmd": [
+          "C:\\WINDOWS\\system32\\cmd.exe",
+          "/c",
+          "C:\\Program Files\\nodejs\\npx.CMD",
+          "playwright",
+          "test",
+          "--reporter=html,junit"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_sec": 35.601,
+        "output": "<testsuites id=\"\" name=\"\" tests=\"10\" failures=\"2\" skipped=\"0\" errors=\"0\" time=\"33.663115\">\n<testsuite name=\"functional.spec.ts\" timestamp=\"2026-07-02T06:27:03.329Z\" hostname=\"\" tests=\"10\" failures=\"2\" skipped=\"0\" time=\"29.13\" errors=\"0\">\n<testcase name=\"Login Page \u203a / displays heading Sign in to your account page renders correctly\" classname=\"functional.spec.ts\" time=\"1.758\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Login-Page-disp-db50f-ount-page-renders-correctly\\test-finished-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Login-Page-disp-db50f-ount-page-renders-correctly\\video.webm]]\n\n[[ATTACHMENT|test-results\\functional-Login-Page-disp-db50f-ount-page-renders-correctly\\trace.zip]]\n]]>\n</system-out>\n</testcase>\n<testcase name=\"Login Page \u203a form submission works correctly\" classname=\"functional.spec.ts\" time=\"2.243\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Login-Page-form-submission-works-correctly\\test-finished-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Login-Page-form-submission-works-correctly\\video.webm]]\n\n[[ATTACHMENT|test-results\\functional-Login-Page-form-submission-works-correctly\\trace.zip]]\n]]>\n</system-out>\n</testcase>\n<testcase name=\"Page / renders without errors\" classname=\"functional.spec.ts\" time=\"1.506\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Page-renders-without-errors\\test-finished-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Page-renders-without-errors\\video.webm]]\n\n[[ATTACHMENT|test-results\\functional-Page-renders-without-errors\\trace.zip]]\n]]>\n</system-out>\n</testcase>\n<testcase name=\"Submit empty form on / shows validation error\" classname=\"functional.spec.ts\" time=\"2.096\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Submit-empty-form-on-shows-validation-error\\test-finished-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Submit-empty-form-on-shows-validation-error\\video.webm]]\n\n[[ATTACHMENT|test-results\\functional-Submit-empty-form-on-shows-validation-error\\trace.zip]]\n]]>\n</system-out>\n</testcase>\n<testcase name=\"Verify /profile displays heading Profile Information\" classname=\"functional.spec.ts\" time=\"6.826\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Verify-profile--72f78-heading-Profile-Information\\test-failed-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Verify-profile--72f78-heading-Profile-Information\\video.webm]]\n\n[[ATTACHMENT|test-results\\functional-Verify-profile--72f78-heading-Profile-Information\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-Verify-profile--72f78-heading-Profile-Information\\trace.zip]]\n]]>\n</system-out>\n<failure message=\"expect(locator).toBeVisible() failed\" type=\"expect.toBeVisible\">\n<![CDATA[  functional.spec.ts:66:5 \u203a Verify /profile displays heading Profile Information \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error: expect(locator).toBeVisible() failed\n\n    Locator: locator('text=Profile Information')\n    Expected: visible\n    Timeout: 5000ms\n    Error: element(s) not found\n\n    Call log:\n      - Expect \"toBeVisible\" with timeout 5000ms\n      - waiting for locator('text=Profile Information')\n\n\n      70 |   await page.waitForLoadState('networkidle');  \n      71 |   await page.screenshot({ path: 'screenshots/page-loaded.png', fullPage: true });\n    > 72 | await expect(page.locator('text=Profile Information')).toBeVisible();\n         |                                                        ^\n      73 |   await page.screenshot({ path: 'screenshots/result.png', fullPage: true });\n      74 | });\n      75 | test('Page /profile renders without errors', async ({ page }) => {\n        at C:\\migrations\\workspace_restores\\e99d36ee-347b-45b6-8eb0-f409852bb8bb\\tests-20260702-062450-e73bef1d\\.functional_tests\\playwright\\functional.spec.ts:72:56\n\n    attachment #1: screenshot (image/png) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Verify-profile--72f78-heading-Profile-Information\\test-failed-1.png\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    attachment #2: video (video/webm) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Verify-profile--72f78-heading-Profile-Information\\video.webm\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error Context: test-results\\functional-Verify-profile--72f78-heading-Profile-Information\\error-context.md\n\n    attachment #4: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Verify-profile--72f78-heading-Profile-Information\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-Verify-profile--72f78-heading-Profile-Information\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</failure>\n</testcase>\n<testcase name=\"Page /profile renders without errors\" classname=\"functional.spec.ts\" time=\"6.901\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Page-profile-renders-without-errors\\test-failed-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Page-profile-renders-without-errors\\video.webm]]\n\n[[ATTACHMENT|test-results\\functional-Page-profile-renders-without-errors\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-Page-profile-renders-without-errors\\trace.zip]]\n]]>\n</system-out>\n<failure message=\"expect(locator).toBeVisible() failed\" type=\"expect.toBeVisible\">\n<![CDATA[  functional.spec.ts:75:5 \u203a Page /profile renders without errors \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error: expect(locator).toBeVisible() failed\n\n    Locator: locator('text=Profile Information')\n    Expected: visible\n    Timeout: 5000ms\n    Error: element(s) not found\n\n    Call log:\n      - Expect \"toBeVisible\" with timeout 5000ms\n      - waiting for locator('text=Profile Information')\n\n\n      82 | await expect(page.locator('text=NullPointerException')).toBeHidden();\n      83 | await expect(page.locator('body')).toBeVisible();\n    > 84 | await expect(page.locator('text=Profile Information')).toBeVisible();\n         |                                                        ^\n      85 |   await page.screenshot({ path: 'screenshots/result.png', fullPage: true });\n      86 | });\n      87 | test.describe('Registration Page', () => {\n        at C:\\migrations\\workspace_restores\\e99d36ee-347b-45b6-8eb0-f409852bb8bb\\tests-20260702-062450-e73bef1d\\.functional_tests\\playwright\\functional.spec.ts:84:56\n\n    attachment #1: screenshot (image/png) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Page-profile-renders-without-errors\\test-failed-1.png\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    attachment #2: video (video/webm) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Page-profile-renders-without-errors\\video.webm\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error Context: test-results\\functional-Page-profile-renders-without-errors\\error-context.md\n\n    attachment #4: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Page-profile-renders-without-errors\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-Page-profile-renders-without-errors\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</failure>\n</testcase>\n<testcase name=\"Registration Page \u203a /register displays heading Registration page renders correctly\" classname=\"functional.spec.ts\" time=\"1.514\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Registration-Pa-0ed8e-tion-page-renders-correctly\\test-finished-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Registration-Pa-0ed8e-tion-page-renders-correctly\\video.webm]]\n\n[[ATTACHMENT|test-results\\functional-Registration-Pa-0ed8e-tion-page-renders-correctly\\trace.zip]]\n]]>\n</system-out>\n</testcase>\n<testcase name=\"Registration Page \u203a form submission works correctly\" classname=\"functional.spec.ts\" time=\"2.599\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Registration-Page-form-submission-works-correctly\\test-finished-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Registration-Page-form-submission-works-correctly\\video.webm]]\n\n[[ATTACHMENT|test-results\\functional-Registration-Page-form-submission-works-correctly\\trace.zip]]\n]]>\n</system-out>\n</testcase>\n<testcase name=\"Page /register renders without errors\" classname=\"functional.spec.ts\" time=\"1.53\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Page-register-renders-without-errors\\test-finished-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Page-register-renders-without-errors\\video.webm]]\n\n[[ATTACHMENT|test-results\\functional-Page-register-renders-without-errors\\trace.zip]]\n]]>\n</system-out>\n</testcase>\n<testcase name=\"Submit empty form on /register shows validation error\" classname=\"functional.spec.ts\" time=\"2.157\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Submit-empty-fo-e36da-ster-shows-validation-error\\test-finished-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Submit-empty-fo-e36da-ster-shows-validation-error\\video.webm]]\n\n[[ATTACHMENT|test-results\\functional-Submit-empty-fo-e36da-ster-shows-validation-error\\trace.zip]]\n]]>\n</system-out>\n</testcase>\n</testsuite>\n</testsuites>\n\nTo open last HTML report run:\n\u001b[36m\u001b[39m\n\u001b[36m  npx playwright show-report\u001b[39m\n\u001b[36m\u001b[39m",
+        "output_tail": "functional-Registration-Pa-0ed8e-tion-page-renders-correctly\\trace.zip]]\n]]>\n</system-out>\n</testcase>\n<testcase name=\"Registration Page \u203a form submission works correctly\" classname=\"functional.spec.ts\" time=\"2.599\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Registration-Page-form-submission-works-correctly\\test-finished-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Registration-Page-form-submission-works-correctly\\video.webm]]\n\n[[ATTACHMENT|test-results\\functional-Registration-Page-form-submission-works-correctly\\trace.zip]]\n]]>\n</system-out>\n</testcase>\n<testcase name=\"Page /register renders without errors\" classname=\"functional.spec.ts\" time=\"1.53\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Page-register-renders-without-errors\\test-finished-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Page-register-renders-without-errors\\video.webm]]\n\n[[ATTACHMENT|test-results\\functional-Page-register-renders-without-errors\\trace.zip]]\n]]>\n</system-out>\n</testcase>\n<testcase name=\"Submit empty form on /register shows validation error\" classname=\"functional.spec.ts\" time=\"2.157\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Submit-empty-fo-e36da-ster-shows-validation-error\\test-finished-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Submit-empty-fo-e36da-ster-shows-validation-error\\video.webm]]\n\n[[ATTACHMENT|test-results\\functional-Submit-empty-fo-e36da-ster-shows-validation-error\\trace.zip]]\n]]>\n</system-out>\n</testcase>\n</testsuite>\n</testsuites>\n\nTo open last HTML report run:\n\u001b[36m\u001b[39m\n\u001b[36m  npx playwright show-report\u001b[39m\n\u001b[36m\u001b[39m",
+        "tests_run": 10,
+        "tests_passed": 8,
+        "tests_failed": 2,
+        "executed": true,
+        "status": "failed",
+        "report_available": true,
+        "report_tool": "playwright"
+      },
+      {
+        "tool": "SELENIUM",
+        "cmd": [
+          "C:\\WINDOWS\\system32\\cmd.exe",
+          "/c",
+          "C:\\Users\\ST-Srikkanth\\Desktop\\apache maven\\apache-maven-3.9.14\\bin\\mvn.CMD",
+          "test"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_sec": 24.204,
+        "output": "ptor.execute(TestMethodTestDescriptor.java:139)\r\n\tat org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:151)\r\n\tat org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)\r\n\tat org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)\r\n\tat org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)\r\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\r\n\tat org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)\r\n\tat org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)\r\n\tat org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)\r\n\tat org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)\r\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\r\n\tat org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)\r\n\tat org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)\r\n\tat org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)\r\n\tat org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)\r\n\tat org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)\r\n\tat org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)\r\n\tat org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:147)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:127)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:90)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:55)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:102)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:54)\r\n\tat org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:114)\r\n\tat org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:86)\r\n\tat org.junit.platform.launcher.core.DefaultLauncherSession$DelegatingLauncher.execute(DefaultLauncherSession.java:86)\r\n\tat org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56)\r\n\tat org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)\r\n\tat org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)\r\n\tat org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)\r\n\r\n[INFO] \r\n[INFO] Results:\r\n[INFO] \r\n[ERROR] Failures: \r\n[ERROR]   GeneratedSeleniumFunctionalTest.Page__profile_renders_without_errors:270 Expected text on page: Profile Information ==> expected: <true> but was: <false>\r\n[ERROR]   GeneratedSeleniumFunctionalTest.Verify__profile_displays_heading_Profile_Information:224 Expected text on page: Profile Information ==> expected: <true> but was: <false>\r\n[INFO] \r\n[ERROR] Tests run: 8, Failures: 2, Errors: 0, Skipped: 0\r\n[INFO] \r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] BUILD FAILURE\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] Total time:  22.401 s\r\n[INFO] Finished at: 2026-07-02T11:58:02+05:30\r\n[INFO] ------------------------------------------------------------------------\r\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project javaapex-selenium-functional-tests: There are test failures.\r\n[ERROR] \r\n[ERROR] Please refer to C:\\migrations\\workspace_restores\\e99d36ee-347b-45b6-8eb0-f409852bb8bb\\tests-20260702-062450-e73bef1d\\.functional_tests\\selenium\\target\\surefire-reports for the individual test results.\r\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\r\n[ERROR] -> [Help 1]\r\n[ERROR] \r\n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\r\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\r\n[ERROR] \r\n[ERROR] For more information about the errors and possible solutions, please read the following articles:\r\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\r\nSLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\r\nSLF4J: Defaulting to no-operation (NOP) logger implementation\r\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\r\nJul 02, 2026 11:57:46 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJul 02, 2026 11:57:46 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.201. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJul 02, 2026 11:57:48 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJul 02, 2026 11:57:48 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.201. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJul 02, 2026 11:57:50 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJul 02, 2026 11:57:50 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.201. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJul 02, 2026 11:57:52 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJul 02, 2026 11:57:52 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.201. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJul 02, 2026 11:57:54 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJul 02, 2026 11:57:54 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.201. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJul 02, 2026 11:57:56 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJul 02, 2026 11:57:56 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.201. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJul 02, 2026 11:57:58 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJul 02, 2026 11:57:58 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.201. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJul 02, 2026 11:58:00 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJul 02, 2026 11:58:00 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.201. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.",
+        "output_tail": "mDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.201. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJul 02, 2026 11:57:58 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJul 02, 2026 11:57:58 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.201. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJul 02, 2026 11:58:00 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJul 02, 2026 11:58:00 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.201. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.",
+        "tests_run": 8,
+        "tests_passed": 6,
+        "tests_failed": 2,
+        "executed": true,
+        "status": "failed",
+        "report_available": true,
+        "report_tool": "allure",
+        "report_url": "/allure-report"
+      },
+      {
+        "tool": "MOCK_MVC",
+        "cmd": [
+          "C:\\Users\\ST-Srikkanth\\Desktop\\apache maven\\apache-maven-3.9.14\\bin\\mvn.CMD",
+          "-Dtest=GeneratedMockMvcFunctionalTest",
+          "test"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_sec": 3.831,
+        "output": "[INFO] Scanning for projects...\r\n[INFO] \r\n[INFO] ------------------------< com.example:project >-------------------------\r\n[INFO] Building project 0.0.1-SNAPSHOT\r\n[INFO]   from pom.xml\r\n[INFO] --------------------------------[ jar ]---------------------------------\r\n[INFO] \r\n[INFO] --- resources:3.3.1:resources (default-resources) @ project ---\r\n[INFO] Copying 1 resource from src\\main\\resources to target\\classes\r\n[INFO] Copying 0 resource from src\\main\\resources to target\\classes\r\n[INFO] \r\n[INFO] --- compiler:3.11.0:compile (default-compile) @ project ---\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] BUILD FAILURE\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] Total time:  1.995 s\r\n[INFO] Finished at: 2026-07-02T11:58:19+05:30\r\n[INFO] ------------------------------------------------------------------------\r\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile (default-compile) on project project: Resolution of annotationProcessorPath dependencies failed: version can neither be null, empty nor blank -> [Help 1]\r\n[ERROR] \r\n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\r\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\r\n[ERROR] \r\n[ERROR] For more information about the errors and possible solutions, please read the following articles:\r\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException",
+        "output_tail": "[INFO] Scanning for projects...\r\n[INFO] \r\n[INFO] ------------------------< com.example:project >-------------------------\r\n[INFO] Building project 0.0.1-SNAPSHOT\r\n[INFO]   from pom.xml\r\n[INFO] --------------------------------[ jar ]---------------------------------\r\n[INFO] \r\n[INFO] --- resources:3.3.1:resources (default-resources) @ project ---\r\n[INFO] Copying 1 resource from src\\main\\resources to target\\classes\r\n[INFO] Copying 0 resource from src\\main\\resources to target\\classes\r\n[INFO] \r\n[INFO] --- compiler:3.11.0:compile (default-compile) @ project ---\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] BUILD FAILURE\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] Total time:  1.995 s\r\n[INFO] Finished at: 2026-07-02T11:58:19+05:30\r\n[INFO] ------------------------------------------------------------------------\r\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile (default-compile) on project project: Resolution of annotationProcessorPath dependencies failed: version can neither be null, empty nor blank -> [Help 1]\r\n[ERROR] \r\n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\r\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\r\n[ERROR] \r\n[ERROR] For more information about the errors and possible solutions, please read the following articles:\r\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException",
+        "tests_run": 0,
+        "tests_passed": 0,
+        "tests_failed": 0,
+        "executed": true,
+        "status": "failed"
+      },
+      {
+        "tool": "MOCK_MVC_EXISTING",
+        "cmd": [
+          "C:\\Users\\ST-Srikkanth\\Desktop\\apache maven\\apache-maven-3.9.14\\bin\\mvn.CMD",
+          "-Dtest=ProjectApplicationTests",
+          "test"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_sec": 4.968,
+        "output": "[INFO] Scanning for projects...\r\n[INFO] \r\n[INFO] ------------------------< com.example:project >-------------------------\r\n[INFO] Building project 0.0.1-SNAPSHOT\r\n[INFO]   from pom.xml\r\n[INFO] --------------------------------[ jar ]---------------------------------\r\n[INFO] \r\n[INFO] --- resources:3.3.1:resources (default-resources) @ project ---\r\n[INFO] Copying 1 resource from src\\main\\resources to target\\classes\r\n[INFO] Copying 0 resource from src\\main\\resources to target\\classes\r\n[INFO] \r\n[INFO] --- compiler:3.11.0:compile (default-compile) @ project ---\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] BUILD FAILURE\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] Total time:  3.097 s\r\n[INFO] Finished at: 2026-07-02T11:58:24+05:30\r\n[INFO] ------------------------------------------------------------------------\r\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile (default-compile) on project project: Resolution of annotationProcessorPath dependencies failed: version can neither be null, empty nor blank -> [Help 1]\r\n[ERROR] \r\n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\r\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\r\n[ERROR] \r\n[ERROR] For more information about the errors and possible solutions, please read the following articles:\r\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException",
+        "output_tail": "[INFO] Scanning for projects...\r\n[INFO] \r\n[INFO] ------------------------< com.example:project >-------------------------\r\n[INFO] Building project 0.0.1-SNAPSHOT\r\n[INFO]   from pom.xml\r\n[INFO] --------------------------------[ jar ]---------------------------------\r\n[INFO] \r\n[INFO] --- resources:3.3.1:resources (default-resources) @ project ---\r\n[INFO] Copying 1 resource from src\\main\\resources to target\\classes\r\n[INFO] Copying 0 resource from src\\main\\resources to target\\classes\r\n[INFO] \r\n[INFO] --- compiler:3.11.0:compile (default-compile) @ project ---\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] BUILD FAILURE\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] Total time:  3.097 s\r\n[INFO] Finished at: 2026-07-02T11:58:24+05:30\r\n[INFO] ------------------------------------------------------------------------\r\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile (default-compile) on project project: Resolution of annotationProcessorPath dependencies failed: version can neither be null, empty nor blank -> [Help 1]\r\n[ERROR] \r\n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\r\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\r\n[ERROR] \r\n[ERROR] For more information about the errors and possible solutions, please read the following articles:\r\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException",
+        "tests_run": 0,
+        "tests_passed": 0,
+        "tests_failed": 0,
+        "executed": true,
+        "status": "failed",
+        "test_type": "existing"
+      }
+    ],
+    "tests_run": 18,
+    "tests_passed": 14,
+    "tests_failed": 4,
+    "execution_mode": "external_validation",
+    "base_url": "http://localhost:52378",
+    "server_type": "static_file_server"
+  },
+  "executionDetails": {
+    "status": "failed",
+    "tests_run": 18,
+    "tests_passed": 14,
+    "tests_failed": 4,
+    "message": "External validation (static_file_server server on http://localhost:52378): 18 tests run, 14 passed, 4 failed.",
+    "runners": [
+      {
+        "tool": "PLAYWRIGHT",
+        "cmd": [
+          "C:\\WINDOWS\\system32\\cmd.exe",
+          "/c",
+          "C:\\Program Files\\nodejs\\npx.CMD",
+          "playwright",
+          "test",
+          "--reporter=html,junit"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_sec": 35.601,
+        "output": "<testsuites id=\"\" name=\"\" tests=\"10\" failures=\"2\" skipped=\"0\" errors=\"0\" time=\"33.663115\">\n<testsuite name=\"functional.spec.ts\" timestamp=\"2026-07-02T06:27:03.329Z\" hostname=\"\" tests=\"10\" failures=\"2\" skipped=\"0\" time=\"29.13\" errors=\"0\">\n<testcase name=\"Login Page \u203a / displays heading Sign in to your account page renders correctly\" classname=\"functional.spec.ts\" time=\"1.758\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Login-Page-disp-db50f-ount-page-renders-correctly\\test-finished-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Login-Page-disp-db50f-ount-page-renders-correctly\\video.webm]]\n\n[[ATTACHMENT|test-results\\functional-Login-Page-disp-db50f-ount-page-renders-correctly\\trace.zip]]\n]]>\n</system-out>\n</testcase>\n<testcase name=\"Login Page \u203a form submission works correctly\" classname=\"functional.spec.ts\" time=\"2.243\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Login-Page-form-submission-works-correctly\\test-finished-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Login-Page-form-submission-works-correctly\\video.webm]]\n\n[[ATTACHMENT|test-results\\functional-Login-Page-form-submission-works-correctly\\trace.zip]]\n]]>\n</system-out>\n</testcase>\n<testcase name=\"Page / renders without errors\" classname=\"functional.spec.ts\" time=\"1.506\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Page-renders-without-errors\\test-finished-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Page-renders-without-errors\\video.webm]]\n\n[[ATTACHMENT|test-results\\functional-Page-renders-without-errors\\trace.zip]]\n]]>\n</system-out>\n</testcase>\n<testcase name=\"Submit empty form on / shows validation error\" classname=\"functional.spec.ts\" time=\"2.096\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Submit-empty-form-on-shows-validation-error\\test-finished-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Submit-empty-form-on-shows-validation-error\\video.webm]]\n\n[[ATTACHMENT|test-results\\functional-Submit-empty-form-on-shows-validation-error\\trace.zip]]\n]]>\n</system-out>\n</testcase>\n<testcase name=\"Verify /profile displays heading Profile Information\" classname=\"functional.spec.ts\" time=\"6.826\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Verify-profile--72f78-heading-Profile-Information\\test-failed-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Verify-profile--72f78-heading-Profile-Information\\video.webm]]\n\n[[ATTACHMENT|test-results\\functional-Verify-profile--72f78-heading-Profile-Information\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-Verify-profile--72f78-heading-Profile-Information\\trace.zip]]\n]]>\n</system-out>\n<failure message=\"expect(locator).toBeVisible() failed\" type=\"expect.toBeVisible\">\n<![CDATA[  functional.spec.ts:66:5 \u203a Verify /profile displays heading Profile Information \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error: expect(locator).toBeVisible() failed\n\n    Locator: locator('text=Profile Information')\n    Expected: visible\n    Timeout: 5000ms\n    Error: element(s) not found\n\n    Call log:\n      - Expect \"toBeVisible\" with timeout 5000ms\n      - waiting for locator('text=Profile Information')\n\n\n      70 |   await page.waitForLoadState('networkidle');  \n      71 |   await page.screenshot({ path: 'screenshots/page-loaded.png', fullPage: true });\n    > 72 | await expect(page.locator('text=Profile Information')).toBeVisible();\n         |                                                        ^\n      73 |   await page.screenshot({ path: 'screenshots/result.png', fullPage: true });\n      74 | });\n      75 | test('Page /profile renders without errors', async ({ page }) => {\n        at C:\\migrations\\workspace_restores\\e99d36ee-347b-45b6-8eb0-f409852bb8bb\\tests-20260702-062450-e73bef1d\\.functional_tests\\playwright\\functional.spec.ts:72:56\n\n    attachment #1: screenshot (image/png) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Verify-profile--72f78-heading-Profile-Information\\test-failed-1.png\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    attachment #2: video (video/webm) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Verify-profile--72f78-heading-Profile-Information\\video.webm\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error Context: test-results\\functional-Verify-profile--72f78-heading-Profile-Information\\error-context.md\n\n    attachment #4: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Verify-profile--72f78-heading-Profile-Information\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-Verify-profile--72f78-heading-Profile-Information\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</failure>\n</testcase>\n<testcase name=\"Page /profile renders without errors\" classname=\"functional.spec.ts\" time=\"6.901\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Page-profile-renders-without-errors\\test-failed-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Page-profile-renders-without-errors\\video.webm]]\n\n[[ATTACHMENT|test-results\\functional-Page-profile-renders-without-errors\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-Page-profile-renders-without-errors\\trace.zip]]\n]]>\n</system-out>\n<failure message=\"expect(locator).toBeVisible() failed\" type=\"expect.toBeVisible\">\n<![CDATA[  functional.spec.ts:75:5 \u203a Page /profile renders without errors \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error: expect(locator).toBeVisible() failed\n\n    Locator: locator('text=Profile Information')\n    Expected: visible\n    Timeout: 5000ms\n    Error: element(s) not found\n\n    Call log:\n      - Expect \"toBeVisible\" with timeout 5000ms\n      - waiting for locator('text=Profile Information')\n\n\n      82 | await expect(page.locator('text=NullPointerException')).toBeHidden();\n      83 | await expect(page.locator('body')).toBeVisible();\n    > 84 | await expect(page.locator('text=Profile Information')).toBeVisible();\n         |                                                        ^\n      85 |   await page.screenshot({ path: 'screenshots/result.png', fullPage: true });\n      86 | });\n      87 | test.describe('Registration Page', () => {\n        at C:\\migrations\\workspace_restores\\e99d36ee-347b-45b6-8eb0-f409852bb8bb\\tests-20260702-062450-e73bef1d\\.functional_tests\\playwright\\functional.spec.ts:84:56\n\n    attachment #1: screenshot (image/png) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Page-profile-renders-without-errors\\test-failed-1.png\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    attachment #2: video (video/webm) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Page-profile-renders-without-errors\\video.webm\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error Context: test-results\\functional-Page-profile-renders-without-errors\\error-context.md\n\n    attachment #4: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Page-profile-renders-without-errors\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-Page-profile-renders-without-errors\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</failure>\n</testcase>\n<testcase name=\"Registration Page \u203a /register displays heading Registration page renders correctly\" classname=\"functional.spec.ts\" time=\"1.514\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Registration-Pa-0ed8e-tion-page-renders-correctly\\test-finished-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Registration-Pa-0ed8e-tion-page-renders-correctly\\video.webm]]\n\n[[ATTACHMENT|test-results\\functional-Registration-Pa-0ed8e-tion-page-renders-correctly\\trace.zip]]\n]]>\n</system-out>\n</testcase>\n<testcase name=\"Registration Page \u203a form submission works correctly\" classname=\"functional.spec.ts\" time=\"2.599\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Registration-Page-form-submission-works-correctly\\test-finished-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Registration-Page-form-submission-works-correctly\\video.webm]]\n\n[[ATTACHMENT|test-results\\functional-Registration-Page-form-submission-works-correctly\\trace.zip]]\n]]>\n</system-out>\n</testcase>\n<testcase name=\"Page /register renders without errors\" classname=\"functional.spec.ts\" time=\"1.53\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Page-register-renders-without-errors\\test-finished-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Page-register-renders-without-errors\\video.webm]]\n\n[[ATTACHMENT|test-results\\functional-Page-register-renders-without-errors\\trace.zip]]\n]]>\n</system-out>\n</testcase>\n<testcase name=\"Submit empty form on /register shows validation error\" classname=\"functional.spec.ts\" time=\"2.157\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Submit-empty-fo-e36da-ster-shows-validation-error\\test-finished-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Submit-empty-fo-e36da-ster-shows-validation-error\\video.webm]]\n\n[[ATTACHMENT|test-results\\functional-Submit-empty-fo-e36da-ster-shows-validation-error\\trace.zip]]\n]]>\n</system-out>\n</testcase>\n</testsuite>\n</testsuites>\n\nTo open last HTML report run:\n\u001b[36m\u001b[39m\n\u001b[36m  npx playwright show-report\u001b[39m\n\u001b[36m\u001b[39m",
+        "output_tail": "functional-Registration-Pa-0ed8e-tion-page-renders-correctly\\trace.zip]]\n]]>\n</system-out>\n</testcase>\n<testcase name=\"Registration Page \u203a form submission works correctly\" classname=\"functional.spec.ts\" time=\"2.599\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Registration-Page-form-submission-works-correctly\\test-finished-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Registration-Page-form-submission-works-correctly\\video.webm]]\n\n[[ATTACHMENT|test-results\\functional-Registration-Page-form-submission-works-correctly\\trace.zip]]\n]]>\n</system-out>\n</testcase>\n<testcase name=\"Page /register renders without errors\" classname=\"functional.spec.ts\" time=\"1.53\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Page-register-renders-without-errors\\test-finished-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Page-register-renders-without-errors\\video.webm]]\n\n[[ATTACHMENT|test-results\\functional-Page-register-renders-without-errors\\trace.zip]]\n]]>\n</system-out>\n</testcase>\n<testcase name=\"Submit empty form on /register shows validation error\" classname=\"functional.spec.ts\" time=\"2.157\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Submit-empty-fo-e36da-ster-shows-validation-error\\test-finished-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Submit-empty-fo-e36da-ster-shows-validation-error\\video.webm]]\n\n[[ATTACHMENT|test-results\\functional-Submit-empty-fo-e36da-ster-shows-validation-error\\trace.zip]]\n]]>\n</system-out>\n</testcase>\n</testsuite>\n</testsuites>\n\nTo open last HTML report run:\n\u001b[36m\u001b[39m\n\u001b[36m  npx playwright show-report\u001b[39m\n\u001b[36m\u001b[39m",
+        "tests_run": 10,
+        "tests_passed": 8,
+        "tests_failed": 2,
+        "executed": true,
+        "status": "failed",
+        "report_available": true,
+        "report_tool": "playwright"
+      },
+      {
+        "tool": "SELENIUM",
+        "cmd": [
+          "C:\\WINDOWS\\system32\\cmd.exe",
+          "/c",
+          "C:\\Users\\ST-Srikkanth\\Desktop\\apache maven\\apache-maven-3.9.14\\bin\\mvn.CMD",
+          "test"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_sec": 24.204,
+        "output": "ptor.execute(TestMethodTestDescriptor.java:139)\r\n\tat org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:151)\r\n\tat org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)\r\n\tat org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)\r\n\tat org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)\r\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\r\n\tat org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)\r\n\tat org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)\r\n\tat org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)\r\n\tat org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)\r\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\r\n\tat org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)\r\n\tat org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)\r\n\tat org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)\r\n\tat org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)\r\n\tat org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)\r\n\tat org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)\r\n\tat org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:147)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:127)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:90)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:55)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:102)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:54)\r\n\tat org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:114)\r\n\tat org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:86)\r\n\tat org.junit.platform.launcher.core.DefaultLauncherSession$DelegatingLauncher.execute(DefaultLauncherSession.java:86)\r\n\tat org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56)\r\n\tat org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)\r\n\tat org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)\r\n\tat org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)\r\n\r\n[INFO] \r\n[INFO] Results:\r\n[INFO] \r\n[ERROR] Failures: \r\n[ERROR]   GeneratedSeleniumFunctionalTest.Page__profile_renders_without_errors:270 Expected text on page: Profile Information ==> expected: <true> but was: <false>\r\n[ERROR]   GeneratedSeleniumFunctionalTest.Verify__profile_displays_heading_Profile_Information:224 Expected text on page: Profile Information ==> expected: <true> but was: <false>\r\n[INFO] \r\n[ERROR] Tests run: 8, Failures: 2, Errors: 0, Skipped: 0\r\n[INFO] \r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] BUILD FAILURE\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] Total time:  22.401 s\r\n[INFO] Finished at: 2026-07-02T11:58:02+05:30\r\n[INFO] ------------------------------------------------------------------------\r\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project javaapex-selenium-functional-tests: There are test failures.\r\n[ERROR] \r\n[ERROR] Please refer to C:\\migrations\\workspace_restores\\e99d36ee-347b-45b6-8eb0-f409852bb8bb\\tests-20260702-062450-e73bef1d\\.functional_tests\\selenium\\target\\surefire-reports for the individual test results.\r\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\r\n[ERROR] -> [Help 1]\r\n[ERROR] \r\n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\r\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\r\n[ERROR] \r\n[ERROR] For more information about the errors and possible solutions, please read the following articles:\r\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\r\nSLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\r\nSLF4J: Defaulting to no-operation (NOP) logger implementation\r\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\r\nJul 02, 2026 11:57:46 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJul 02, 2026 11:57:46 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.201. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJul 02, 2026 11:57:48 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJul 02, 2026 11:57:48 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.201. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJul 02, 2026 11:57:50 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJul 02, 2026 11:57:50 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.201. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJul 02, 2026 11:57:52 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJul 02, 2026 11:57:52 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.201. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJul 02, 2026 11:57:54 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJul 02, 2026 11:57:54 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.201. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJul 02, 2026 11:57:56 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJul 02, 2026 11:57:56 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.201. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJul 02, 2026 11:57:58 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJul 02, 2026 11:57:58 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.201. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJul 02, 2026 11:58:00 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJul 02, 2026 11:58:00 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.201. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.",
+        "output_tail": "mDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.201. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJul 02, 2026 11:57:58 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJul 02, 2026 11:57:58 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.201. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJul 02, 2026 11:58:00 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJul 02, 2026 11:58:00 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.201. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.",
+        "tests_run": 8,
+        "tests_passed": 6,
+        "tests_failed": 2,
+        "executed": true,
+        "status": "failed",
+        "report_available": true,
+        "report_tool": "allure",
+        "report_url": "/allure-report"
+      },
+      {
+        "tool": "MOCK_MVC",
+        "cmd": [
+          "C:\\Users\\ST-Srikkanth\\Desktop\\apache maven\\apache-maven-3.9.14\\bin\\mvn.CMD",
+          "-Dtest=GeneratedMockMvcFunctionalTest",
+          "test"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_sec": 3.831,
+        "output": "[INFO] Scanning for projects...\r\n[INFO] \r\n[INFO] ------------------------< com.example:project >-------------------------\r\n[INFO] Building project 0.0.1-SNAPSHOT\r\n[INFO]   from pom.xml\r\n[INFO] --------------------------------[ jar ]---------------------------------\r\n[INFO] \r\n[INFO] --- resources:3.3.1:resources (default-resources) @ project ---\r\n[INFO] Copying 1 resource from src\\main\\resources to target\\classes\r\n[INFO] Copying 0 resource from src\\main\\resources to target\\classes\r\n[INFO] \r\n[INFO] --- compiler:3.11.0:compile (default-compile) @ project ---\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] BUILD FAILURE\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] Total time:  1.995 s\r\n[INFO] Finished at: 2026-07-02T11:58:19+05:30\r\n[INFO] ------------------------------------------------------------------------\r\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile (default-compile) on project project: Resolution of annotationProcessorPath dependencies failed: version can neither be null, empty nor blank -> [Help 1]\r\n[ERROR] \r\n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\r\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\r\n[ERROR] \r\n[ERROR] For more information about the errors and possible solutions, please read the following articles:\r\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException",
+        "output_tail": "[INFO] Scanning for projects...\r\n[INFO] \r\n[INFO] ------------------------< com.example:project >-------------------------\r\n[INFO] Building project 0.0.1-SNAPSHOT\r\n[INFO]   from pom.xml\r\n[INFO] --------------------------------[ jar ]---------------------------------\r\n[INFO] \r\n[INFO] --- resources:3.3.1:resources (default-resources) @ project ---\r\n[INFO] Copying 1 resource from src\\main\\resources to target\\classes\r\n[INFO] Copying 0 resource from src\\main\\resources to target\\classes\r\n[INFO] \r\n[INFO] --- compiler:3.11.0:compile (default-compile) @ project ---\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] BUILD FAILURE\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] Total time:  1.995 s\r\n[INFO] Finished at: 2026-07-02T11:58:19+05:30\r\n[INFO] ------------------------------------------------------------------------\r\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile (default-compile) on project project: Resolution of annotationProcessorPath dependencies failed: version can neither be null, empty nor blank -> [Help 1]\r\n[ERROR] \r\n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\r\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\r\n[ERROR] \r\n[ERROR] For more information about the errors and possible solutions, please read the following articles:\r\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException",
+        "tests_run": 0,
+        "tests_passed": 0,
+        "tests_failed": 0,
+        "executed": true,
+        "status": "failed"
+      },
+      {
+        "tool": "MOCK_MVC_EXISTING",
+        "cmd": [
+          "C:\\Users\\ST-Srikkanth\\Desktop\\apache maven\\apache-maven-3.9.14\\bin\\mvn.CMD",
+          "-Dtest=ProjectApplicationTests",
+          "test"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_sec": 4.968,
+        "output": "[INFO] Scanning for projects...\r\n[INFO] \r\n[INFO] ------------------------< com.example:project >-------------------------\r\n[INFO] Building project 0.0.1-SNAPSHOT\r\n[INFO]   from pom.xml\r\n[INFO] --------------------------------[ jar ]---------------------------------\r\n[INFO] \r\n[INFO] --- resources:3.3.1:resources (default-resources) @ project ---\r\n[INFO] Copying 1 resource from src\\main\\resources to target\\classes\r\n[INFO] Copying 0 resource from src\\main\\resources to target\\classes\r\n[INFO] \r\n[INFO] --- compiler:3.11.0:compile (default-compile) @ project ---\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] BUILD FAILURE\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] Total time:  3.097 s\r\n[INFO] Finished at: 2026-07-02T11:58:24+05:30\r\n[INFO] ------------------------------------------------------------------------\r\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile (default-compile) on project project: Resolution of annotationProcessorPath dependencies failed: version can neither be null, empty nor blank -> [Help 1]\r\n[ERROR] \r\n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\r\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\r\n[ERROR] \r\n[ERROR] For more information about the errors and possible solutions, please read the following articles:\r\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException",
+        "output_tail": "[INFO] Scanning for projects...\r\n[INFO] \r\n[INFO] ------------------------< com.example:project >-------------------------\r\n[INFO] Building project 0.0.1-SNAPSHOT\r\n[INFO]   from pom.xml\r\n[INFO] --------------------------------[ jar ]---------------------------------\r\n[INFO] \r\n[INFO] --- resources:3.3.1:resources (default-resources) @ project ---\r\n[INFO] Copying 1 resource from src\\main\\resources to target\\classes\r\n[INFO] Copying 0 resource from src\\main\\resources to target\\classes\r\n[INFO] \r\n[INFO] --- compiler:3.11.0:compile (default-compile) @ project ---\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] BUILD FAILURE\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] Total time:  3.097 s\r\n[INFO] Finished at: 2026-07-02T11:58:24+05:30\r\n[INFO] ------------------------------------------------------------------------\r\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile (default-compile) on project project: Resolution of annotationProcessorPath dependencies failed: version can neither be null, empty nor blank -> [Help 1]\r\n[ERROR] \r\n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\r\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\r\n[ERROR] \r\n[ERROR] For more information about the errors and possible solutions, please read the following articles:\r\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException",
+        "tests_run": 0,
+        "tests_passed": 0,
+        "tests_failed": 0,
+        "executed": true,
+        "status": "failed",
+        "test_type": "existing"
+      }
+    ]
+  }
+}
